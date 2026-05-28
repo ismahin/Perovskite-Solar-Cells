@@ -1,0 +1,10 @@
+feature,permutation_RMSE_increase
+absorber_mobility,0.887001410561383
+absorber_defect_density_cm3,0.661214620072424
+conduction_band_offset_eV,0.42128015426209
+valence_band_offset_eV,0.323916494270235
+absorber_thickness_nm,0.303374211473359
+interface_defect_density_cm2,0.0782895667410938
+passivation_mobility,0.0281778997973002
+passivation_defect_density_cm3,0.00858441069112881
+passivation_thickness_nm,0.00580371613111308

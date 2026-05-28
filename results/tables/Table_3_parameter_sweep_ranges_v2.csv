@@ -1,0 +1,11 @@
+parameter,minimum,maximum
+absorber_thickness_nm,300,900
+passivation_thickness_nm,0.5,20
+absorber_defect_density_cm3,1000000000000,1e+16
+passivation_defect_density_cm3,1000000000,100000000000000
+interface_defect_density_cm2,100000000,10000000000000
+conduction_band_offset_eV,-0.2,0.3
+valence_band_offset_eV,-0.2,0.3
+absorber_mobility_cm2_Vs,1,100
+passivation_mobility_cm2_Vs,1e-05,10
+absorber_bandgap_eV,1.45,1.65
