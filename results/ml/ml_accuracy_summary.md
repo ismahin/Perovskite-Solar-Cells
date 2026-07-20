@@ -1,3 +1,3 @@
 # ML Accuracy Summary
 
-Best PCE test model: `boosted` with R2 = 0.980, RMSE = 0.629% PCE, MAE = 0.501% PCE.
+Random Forest PCE test performance: R2 = 0.934, RMSE = 1.135% PCE, MAE = 0.795% PCE.

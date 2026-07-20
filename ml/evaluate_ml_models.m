@@ -2,7 +2,7 @@ function perf = evaluate_ml_models(models)
 %EVALUATE_ML_MODELS Compute R2, RMSE, MAE and MAPE on validation/test splits.
 
 T = models.validDataset;
-methods = {'linear','forest','boosted'};
+methods = {'forest'};
 rows = {};
 for t = 1:numel(models.targets)
     target = models.targets{t};

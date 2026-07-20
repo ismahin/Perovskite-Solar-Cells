@@ -131,12 +131,12 @@ end
 
 function score = score_candidates(models, samples)
 score = table();
-score.predicted_PCE_percent = predict_high_accuracy_surrogates(models, samples, 'PCE_percent', 'stacked');
-score.predicted_Voc_V = predict_high_accuracy_surrogates(models, samples, 'Voc_V', 'stacked');
-score.predicted_Jsc_mA_cm2 = predict_high_accuracy_surrogates(models, samples, 'Jsc_mA_cm2', 'stacked');
-score.predicted_FF_percent = predict_high_accuracy_surrogates(models, samples, 'FF_percent', 'stacked');
+score.predicted_PCE_percent = predict_high_accuracy_surrogates(models, samples, 'PCE_percent', 'forest');
+score.predicted_Voc_V = predict_high_accuracy_surrogates(models, samples, 'Voc_V', 'forest');
+score.predicted_Jsc_mA_cm2 = predict_high_accuracy_surrogates(models, samples, 'Jsc_mA_cm2', 'forest');
+score.predicted_FF_percent = predict_high_accuracy_surrogates(models, samples, 'FF_percent', 'forest');
 if ismember('integrated_recombination', models.targets)
-    rec = predict_high_accuracy_surrogates(models, samples, 'integrated_recombination', 'stacked');
+    rec = predict_high_accuracy_surrogates(models, samples, 'integrated_recombination', 'forest');
 else
     rec = zeros(height(samples),1);
 end

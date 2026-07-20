@@ -97,7 +97,7 @@ fig=figure('Visible','off'); yyaxis left; plot(p.mesh.x*1e9,p.generation,'LineWi
 end
 
 function fig_ml(models,outDir)
-T=models.dataset; idx=models.split.testIdx; y=T.PCE_percent(idx); yh=predict_high_accuracy_surrogates(models,T(idx,:),'PCE_percent','stacked'); e=yh-y; R2=1-sum(e.^2)/sum((y-mean(y)).^2); RMSE=sqrt(mean(e.^2)); MAE=mean(abs(e));
+T=models.dataset; idx=models.split.testIdx; y=T.PCE_percent(idx); yh=predict_high_accuracy_surrogates(models,T(idx,:),'PCE_percent','forest'); e=yh-y; R2=1-sum(e.^2)/sum((y-mean(y)).^2); RMSE=sqrt(mean(e.^2)); MAE=mean(abs(e));
 fig=figure('Visible','off'); scatter(y,yh,20,'filled'); hold on; lm=[min([y;yh]) max([y;yh])]; plot(lm,lm,'k--'); text(lm(1),lm(2),sprintf('R^2=%.3f\nRMSE=%.2f\nMAE=%.2f',R2,RMSE,MAE),'VerticalAlignment','top','Interpreter','none'); xlabel('Simulated PCE (%)'); ylabel('Predicted PCE (%)'); grid on; title('ML Parity Plot'); savefig600(fig,outDir,'Fig12_ML_predicted_vs_simulated_PCE');
 fig=figure('Visible','off'); histogram(e,35); xlabel('Residual (% PCE)'); ylabel('Count'); grid on; title('PCE Residual Distribution'); savefig600(fig,outDir,'Fig13_PCE_residual_distribution');
 end

@@ -1,5 +1,5 @@
 function models = train_regression_models(dataset, params)
-%TRAIN_REGRESSION_MODELS Base-MATLAB regression ensembles for thesis targets.
+%TRAIN_REGRESSION_MODELS Base-MATLAB Random Forest models for thesis targets.
 
 features = {'absorber_thickness_nm','passivation_thickness_nm','absorber_defect_density_cm3', ...
     'passivation_defect_density_cm3','interface_defect_density_cm2','conduction_band_offset_eV', ...
@@ -44,17 +44,9 @@ models.validDataset = T;
 
 for t = 1:numel(targets)
     y = T.(targets{t});
-    modelTarget.linear = train_ridge(Xn(trainIdx,:), y(trainIdx));
     modelTarget.forest = train_forest(Xn(trainIdx,:), y(trainIdx), params.ml.numTrees, params.ml.maxDepth, params.ml.minLeaf);
-    modelTarget.boosted = train_boosted(Xn(trainIdx,:), y(trainIdx), params.ml.numBoostRounds, params.ml.learningRate);
     models.target.(targets{t}) = modelTarget;
 end
-end
-
-function model = train_ridge(X, y)
-lambda = 1e-4;
-X1 = [ones(size(X,1),1), X];
-model.beta = (X1' * X1 + lambda * eye(size(X1,2))) \ (X1' * y);
 end
 
 function forest = train_forest(X, y, nTrees, maxDepth, minLeaf)
@@ -67,20 +59,6 @@ for i = 1:nTrees
     oob = setdiff((1:n).', unique(boot));
     forest.trees{i} = build_tree(X(boot,:), y(boot), maxDepth, minLeaf, mtry);
     forest.oobRows{i} = oob;
-end
-end
-
-function boosted = train_boosted(X, y, rounds, lr)
-pred = mean(y) * ones(size(y));
-boosted.base = mean(y);
-boosted.lr = lr;
-boosted.stumps = cell(rounds,1);
-for i = 1:rounds
-    residual = y - pred;
-    stump = build_tree(X, residual, 1, 4, size(X,2));
-    update = predict_tree(stump, X);
-    pred = pred + lr * update;
-    boosted.stumps{i} = stump;
 end
 end
 
@@ -120,16 +98,6 @@ if isempty(tree.feature)
 end
 tree.left = build_tree(X(bestLeft,:), y(bestLeft), depth - 1, minLeaf, mtry);
 tree.right = build_tree(X(~bestLeft,:), y(~bestLeft), depth - 1, minLeaf, mtry);
-end
-
-function yhat = predict_tree(tree, X)
-yhat = tree.pred * ones(size(X,1),1);
-if tree.isLeaf
-    return;
-end
-left = X(:,tree.feature) <= tree.threshold;
-yhat(left) = predict_tree(tree.left, X(left,:));
-yhat(~left) = predict_tree(tree.right, X(~left,:));
 end
 
 function q = quantile_local(x, probs)

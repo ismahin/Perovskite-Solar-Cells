@@ -157,7 +157,7 @@ fid = fopen(fullfile(docs,'README.md'), 'w');
 fprintf(fid, '# MATLAB 2D/3D Perovskite Thesis Project\n\nRun `main/run_full_project.m` from the project root. Use `run_full_project(''final'')` for the 2000-case sweep when runtime allows.\n');
 fclose(fid);
 fid = fopen(fullfile(docs,'methodology_summary.md'), 'w');
-fprintf(fid, '# Methodology Summary\n\nThe project uses a 1D layer-resolved finite-volume numerical simulator with Beer-Lambert generation, SRH/radiative/Auger recombination, explicit 2D passivation transport and interface-recombination factors, custom Latin hypercube sampling, base-MATLAB regression ensembles, permutation feature importance, and surrogate-assisted optimization.\n');
+fprintf(fid, '# Methodology Summary\n\nThe project uses a 1D layer-resolved finite-volume numerical simulator with Beer-Lambert generation, SRH/radiative/Auger recombination, explicit 2D passivation transport and interface-recombination factors, custom Latin hypercube sampling, base-MATLAB Random Forest regression, permutation feature importance, and surrogate-assisted optimization.\n');
 fclose(fid);
 fid = fopen(fullfile(docs,'results_interpretation.md'), 'w');
 fprintf(fid, '# Results Interpretation\n\nBaseline passivated PCE: %.2f%%. Best sweep PCE: %.2f%%. The best confirmed optimization candidate reached %.2f%% PCE with %.1f nm absorber and %.1f nm 2D layer.\n', basePCE, maxPCE, best.simulated_PCE_percent, best.absorber_thickness_nm, best.passivation_thickness_nm);
